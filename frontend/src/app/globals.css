@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.workflow-connector-x,
+.workflow-connector-y {
+  background-image: radial-gradient(circle, rgb(97 132 216 / 70%) 1.5px, transparent 1.8px);
+}
+
+.workflow-connector-x {
+  background-size: 12px 4px;
+  animation: workflow-flow-x 0.8s linear infinite;
+}
+
+.workflow-connector-y {
+  background-size: 4px 12px;
+  animation: workflow-flow-y 0.8s linear infinite;
+}
+
+.workflow-border {
+  animation: workflow-border-flow 1.2s linear infinite;
+}
+
+@keyframes workflow-flow-x {
+  to { background-position-x: 12px; }
+}
+
+@keyframes workflow-flow-y {
+  to { background-position-y: 12px; }
+}
+
+@keyframes workflow-border-flow {
+  to { stroke-dashoffset: -8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-connector-x,
+  .workflow-connector-y,
+  .workflow-border {
+    animation: none;
+  }
+}
