@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, AudioLines, Languages, ScanFace, Video } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -6,7 +5,11 @@ import type { LucideIcon } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FeatureSticker, HeroStickers, WorkflowSticker } from "@/components/stickers";
+import { SyncDemo } from "@/components/sync-demo";
+import { TranslationDemo } from "@/components/translation-demo";
+import { VoiceSoundDemo } from "@/components/voice-sound-demo";
 import { Button } from "@/components/ui/button";
+import { HeroWaveform } from "@/components/waveform";
 
 const gettingStarted = "https://github.com/Atanu2k4/Nativox#-quick-start-guide";
 
@@ -70,27 +73,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div
-            className="pointer-events-none relative left-1/2 mt-6 w-screen -translate-x-1/2 sm:mt-8"
-            aria-hidden="true"
-          >
-            <Image
-              src="/waveform.svg"
-              alt=""
-              width={1440}
-              height={360}
-              priority
-              className="hidden h-[270px] w-full object-fill sm:block lg:h-[370px]"
-            />
-            <Image
-              src="/waveform-mobile.svg"
-              alt=""
-              width={390}
-              height={180}
-              priority
-              className="block h-[210px] w-full object-fill sm:hidden"
-            />
-          </div>
+          <HeroWaveform />
         </section>
 
         <section id="features" className="scroll-mt-20 border-t border-ink/[0.06] px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="features-title">
@@ -121,18 +104,13 @@ export default function Home() {
                     className={`group relative aspect-[4/3] w-full rounded-[28px] border border-navy/[0.09] bg-panel p-5 transition-colors duration-200 hover:border-accent/40 sm:aspect-[16/11] sm:p-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}
                   >
                     <FeatureSticker index={index} />
-                    <div className="flex h-full w-full flex-col justify-between rounded-[20px] border border-navy/[0.06] bg-paper/85 p-5 sm:p-6" aria-hidden="true">
-                      <div className="flex items-center justify-between">
-                        <span className="font-sub text-xs font-semibold tracking-[0.14em] text-navy/60">
-                          {feature.eyebrow}
-                        </span>
-                        <span className="h-2 w-2 rounded-full bg-accent/70 transition-colors duration-200 group-hover:bg-accent" />
-                      </div>
-                      <div className="space-y-2.5">
-                        <div className="h-2 w-2/3 rounded-full bg-navy/[0.07]" />
-                        <div className="h-2 w-1/2 rounded-full bg-accent/20" />
-                      </div>
-                    </div>
+                    {index === 0 ? (
+                      <TranslationDemo eyebrow={feature.eyebrow} />
+                    ) : index === 1 ? (
+                      <VoiceSoundDemo eyebrow={feature.eyebrow} />
+                    ) : (
+                      <SyncDemo eyebrow={feature.eyebrow} />
+                    )}
                   </div>
                 </article>
               ))}
